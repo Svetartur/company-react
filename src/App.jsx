@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const API_URL = "http://127.0.0.1:8000/api/services/";
+const API_URL = "http://127.0.0.1:8000/api/v1/services/";
 
 function App() {
   const [services, setServices] = useState([]);
@@ -13,7 +13,7 @@ function App() {
         if (!response.ok) throw new Error("Не удалось получить данные");
         return response.json();
       })
-      .then((data) => setServices(data.services))
+      .then((data) => setServices(data.results || []))
       .catch(() => setError("Не удалось подключиться к Django. Проверьте, запущен ли сервер."))
       .finally(() => setLoading(false));
   }, []);
